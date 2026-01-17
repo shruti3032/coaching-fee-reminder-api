@@ -1,4 +1,5 @@
 from pydantic import BaseModel
+from datetime import date
 
 
 class StudentCreate(BaseModel):
@@ -16,3 +17,19 @@ class StudentResponse(BaseModel):
 
     class Config:
         from_attributes = True  # ✅ Pydantic v2 fix
+
+class FeeCreate(BaseModel):
+    student_id: int
+    amount: int
+    due_date: date
+
+
+class FeeResponse(BaseModel):
+    id: int
+    student_id: int
+    amount: int
+    due_date: date
+    status: str
+
+    class Config:
+        from_attributes = True
